@@ -10,6 +10,7 @@ import PaginationLayout from '../components/PaginationLayout.vue';
 import VideoCreation from '../components/VideoCreation.vue';
 import VideoDetail from '../components/VideoDetail.vue';
 import VideoOverview from '../components/VideoOverview.vue';
+import WebcamCapture from '../components/WebcamCapture.vue';
 
 const selectionMode = ref(false);
 const requestingVideos = ref(false);
@@ -23,6 +24,7 @@ const pageLength = ref(8);
 const totalCount = ref(0);
 
 const creationShow = ref(false);
+const webcamShow = ref(false);
 const detailShow = ref(false);
 const confirmShow = ref(false);
 
@@ -63,7 +65,14 @@ const onPageChange = (newPageNumber, newPageLength) => {
 
 const onCreationClick = () => {
   detailShow.value = false;
+  webcamShow.value = false;
   creationShow.value = true;
+};
+
+const onWebcamClick = () => {
+  detailShow.value = false;
+  creationShow.value = false;
+  webcamShow.value = true;
 };
 
 const onDetectionSuccess = (videoId) => {
@@ -165,11 +174,17 @@ onMounted(() => {
         <template #icon>
           <IconEpPlus></IconEpPlus>
         </template>
-        <template #default>创建检测</template>
+        <template #default>上传视频</template>
+      </IconButton>
+      <IconButton type="success" plain @click="onWebcamClick">
+        <template #icon>
+          <IconEpVideoCamera></IconEpVideoCamera>
+        </template>
+        <template #default>摄像头录制</template>
       </IconButton>
       <IconButton type="primary" plain @click="enterSelectionMode">
         <template #icon>
-          <IconEpCheck></IconEpCheck> 
+          <IconEpCheck></IconEpCheck>
         </template>
         <template #default>选择视频</template>
       </IconButton>
@@ -183,6 +198,7 @@ onMounted(() => {
     </template>
   </MainFramework>
   <VideoCreation v-model="creationShow" @success="onDetectionSuccess"/>
+  <WebcamCapture v-model="webcamShow" @success="onDetectionSuccess"/>
   <ConfirmOption v-model="confirmShow" @confirm="deleteSelectedVideos">
     <template #icon>
       <ElIcon size="40px" color="#F56C6C">
